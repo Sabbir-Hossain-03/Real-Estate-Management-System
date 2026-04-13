@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B8CAA144-86BC-4305-9E33-B749BE500CA8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Database_Project</RootNamespace>
+    <AssemblyName>Database_Project</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.23.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.23.26.0\lib\net472\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.0\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.6.0.2\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Formats.Asn1, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Formats.Asn1.8.0.1\lib\net462\System.Formats.Asn1.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.0\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.0\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.0\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.0\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="About.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="About.Designer.cs">
+      <DependentUpon>About.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Agent_dashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Agent_dashboard.Designer.cs">
+      <DependentUpon>Agent_dashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Agent_payment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Agent_payment.Designer.cs">
+      <DependentUpon>Agent_payment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Agent_profile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Agent_profile.Designer.cs">
+      <DependentUpon>Agent_profile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="agent_transaction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="agent_transaction.Designer.cs">
+      <DependentUpon>agent_transaction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Apartments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Apartments.Designer.cs">
+      <DependentUpon>Apartments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Apartment_rent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Apartment_rent.Designer.cs">
+      <DependentUpon>Apartment_rent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_browse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_browse.Designer.cs">
+      <DependentUpon>client_browse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_house_details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_house_details.Designer.cs">
+      <DependentUpon>client_house_details.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_browse_house.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_browse_house.Designer.cs">
+      <DependentUpon>client_browse_house.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_buy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_buy.Designer.cs">
+      <DependentUpon>client_buy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_dashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_dashboard.Designer.cs">
+      <DependentUpon>client_dashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_profile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_profile.Designer.cs">
+      <DependentUpon>client_profile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="client_transaction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="client_transaction.Designer.cs">
+      <DependentUpon>client_transaction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="clinet_appo_confirm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="clinet_appo_confirm.Designer.cs">
+      <DependentUpon>clinet_appo_confirm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="contact.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="contact.Designer.cs">
+      <DependentUpon>contact.cs</DependentUpon>
+    </Compile>
+    <Compile Include="detailed_apartment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="detailed_apartment.Designer.cs">
+      <DependentUpon>detailed_apartment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Detailed_house.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Detailed_house.Designer.cs">
+      <DependentUpon>Detailed_house.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Houses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Houses.Designer.cs">
+      <DependentUpon>Houses.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Home.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Home.Designer.cs">
+      <DependentUpon>Home.cs</DependentUpon>
+    </Compile>
+    <Compile Include="owner_dashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="owner_dashboard.Designer.cs">
+      <DependentUpon>owner_dashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Owner_manage_agent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Owner_manage_agent.Designer.cs">
+      <DependentUpon>Owner_manage_agent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="owner_manage_properties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="owner_manage_properties.Designer.cs">
+      <DependentUpon>owner_manage_properties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="owner_profile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="owner_profile.Designer.cs">
+      <DependentUpon>owner_profile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="plots.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="plots.Designer.cs">
+      <DependentUpon>plots.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SignUp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignUp.Designer.cs">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserSession.cs" />
+    <EmbeddedResource Include="About.resx">
+      <DependentUpon>About.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Agent_dashboard.resx">
+      <DependentUpon>Agent_dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Agent_payment.resx">
+      <DependentUpon>Agent_payment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Agent_profile.resx">
+      <DependentUpon>Agent_profile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="agent_transaction.resx">
+      <DependentUpon>agent_transaction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Apartments.resx">
+      <DependentUpon>Apartments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Apartment_rent.resx">
+      <DependentUpon>Apartment_rent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_browse.resx">
+      <DependentUpon>client_browse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_browse_house.resx">
+      <DependentUpon>client_browse_house.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_house_details.resx">
+      <DependentUpon>client_house_details.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_buy.resx">
+      <DependentUpon>client_buy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_dashboard.resx">
+      <DependentUpon>client_dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_profile.resx">
+      <DependentUpon>client_profile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="client_transaction.resx">
+      <DependentUpon>client_transaction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="clinet_appo_confirm.resx">
+      <DependentUpon>clinet_appo_confirm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="contact.resx">
+      <DependentUpon>contact.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="detailed_apartment.resx">
+      <DependentUpon>detailed_apartment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Detailed_house.resx">
+      <DependentUpon>Detailed_house.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Houses.resx">
+      <DependentUpon>Houses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Home.resx">
+      <DependentUpon>Home.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="owner_dashboard.resx">
+      <DependentUpon>owner_dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Owner_manage_agent.resx">
+      <DependentUpon>Owner_manage_agent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="owner_manage_properties.resx">
+      <DependentUpon>owner_manage_properties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="owner_profile.resx">
+      <DependentUpon>owner_profile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="plots.resx">
+      <DependentUpon>plots.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="SignUp.resx">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Oracle.DataAccess.Common.Configuration.Section.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Oracle.ManagedDataAccess.Client.Configuration.Section.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\56bc66d45f8d100e64e59ebd1391c620bd46effd %283%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\home.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\a68e05f8f9adfc78ac46485ae08a5764af4f336b.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\40fa9d977d28c65c9fe27948176335a880807ed2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\8a34798b725058c0a6b39be61257574a3bf222e7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\a68e05f8f9adfc78ac46485ae08a5764af4f336b %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ed2146d9edf8c8b3eaaa4a2c00162074c2d0bdb0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\07dd97c5c8eebbd58ba6103042fb76342aa344f3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\b8a001d8005acba7a1b0da4f508f7ec61680ee8f.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\7a7eaaf2fed009dc0d771507b60d5f3f52b22bab.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\229b4fd1d8ea12fbbed72992e2a1850fbcbc90d2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\4e7f82607ee789d3aef4140047c1bafad519e497.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\92067eab1fac45d946c4f5d2361fbb25bbc6f421.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Picture2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\9e03e95b797bafff778d3f6125b630ba3bb6e2bb.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\d93a7a2f9ce047731b3b9c27c5189b0506742d1c.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3f95beb6c041a0c82546993eb2ced25c10890163.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\2e933905ba669919f17fc038830ad35f1f2bcac8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\b23f5ce715aa71c4f01fee977aecafdc924a6ffb.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
